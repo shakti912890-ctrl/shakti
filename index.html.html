@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shakti Updates (@krshakti_) | Recruiter & Educator - Bengaluru</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Toast Notification Box (Replaces alert()) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 border border-slate-700">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+            <span id="toast-message" class="text-sm font-medium">Action completed!</span>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-700 flex items-center justify-center text-white font-bold text-xl shadow-md group-hover:scale-105 transition-transform">
+                        S
+                    </div>
+                    <div>
+                        <span class="font-bold text-lg tracking-tight text-slate-900 block leading-none">Shakti Updates</span>
+                        <span class="text-xs font-medium text-brand-600">@krshakti_</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#jobs" class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">Bengaluru Jobs</a>
+                    <a href="#courses" class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">Courses & Tools</a>
+                    <a href="#socials" class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">Socials</a>
+                    <a href="#contact" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-phone-volume"></i> Direct Call
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-2 shadow-lg">
+            <a href="#jobs" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600">Warehouse & Logistics Jobs</a>
+            <a href="#courses" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600">Courses & Free Web Tools</a>
+            <a href="#socials" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600">Social Media (@krshakti_)</a>
+            <a href="tel:8207800157" class="block px-3 py-2.5 rounded-xl text-base font-semibold bg-brand-600 text-white text-center mt-2">
+                <i class="fa-solid fa-phone mr-2"></i> Call Shakti: 8207800157
+            </a>
+        </div>
+    </header>
+
+    <!-- 1. Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-brand-50/70 via-white to-slate-50 pt-12 pb-16 lg:pt-20 lg:pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-100/80 text-brand-700 text-xs sm:text-sm font-semibold mb-6 border border-brand-200">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Bengaluru's Trusted Job & Skill Portal
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight mb-5">
+                        Namaste! Main hoon <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-indigo-600">Shakti</span>
+                    </h1>
+                    <p class="text-lg sm:text-xl font-medium text-slate-700 mb-4">
+                        Recruiter & Digital Educator • Based in Bengaluru
+                    </p>
+                    <p class="text-base text-slate-600 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Bengaluru ke top warehouses (Blinkit, Flipkart Grocery) mein <strong>100% Free & Direct Joining</strong> paayein, aur saath hi seekhein <strong>HTML Web Development & Excel</strong> bilkul aasan bhasha (Hindi/English) mein!
+                    </p>
+
+                    <!-- Primary CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#jobs" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-lg shadow-brand-500/30 transition-all flex items-center justify-center gap-2.5 text-base">
+                            <i class="fa-solid fa-briefcase"></i> Latest Jobs Dekhein
+                        </a>
+                        <a href="#courses" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 font-semibold border border-slate-200 shadow-sm transition-all flex items-center justify-center gap-2.5 text-base">
+                            <i class="fa-solid fa-laptop-code text-brand-600"></i> Free Tools & Courses
+                        </a>
+                    </div>
+
+                    <!-- Quick Trust Stats -->
+                    <div class="grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 mt-10 pt-8 border-t border-slate-200/80">
+                        <div>
+                            <p class="text-2xl font-bold text-slate-900">100%</p>
+                            <p class="text-xs text-slate-500 font-medium">Free Joining (No Charges)</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-bold text-slate-900">Bengaluru</p>
+                            <p class="text-xs text-slate-500 font-medium">All Major Hubs</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-bold text-slate-900">Daily</p>
+                            <p class="text-xs text-slate-500 font-medium">Job & Tech Updates</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Profile Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-100 relative">
+                        <div class="flex items-center gap-4 mb-6">
+                            <img src="https://placehold.co/120x120/2563eb/ffffff?text=Shakti" 
+                                 onerror="this.src='https://placehold.co/120x120/1e293b/ffffff?text=SU'" 
+                                 alt="Shakti Profile" 
+                                 class="w-20 h-20 rounded-2xl object-cover shadow-md border-2 border-brand-100">
+                            <div>
+                                <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-700 text-xs font-bold uppercase tracking-wider">Verified HR & Creator</span>
+                                <h2 class="text-xl font-bold text-slate-900 mt-1">Shakti</h2>
+                                <p class="text-sm text-slate-500">@krshakti_ • Bengaluru, KA</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 mb-6">
+                            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-boxes-packing text-lg"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-sm font-bold text-slate-800">Warehouse Recruitment</h3>
+                                    <p class="text-xs text-slate-500">Blinkit, Flipkart Grocery, & more</p>
+                                </div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-blue-100 text-brand-600 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-graduation-cap text-lg"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-sm font-bold text-slate-800">Practical Digital Skills</h3>
+                                    <p class="text-xs text-slate-500">HTML Coding, Excel & Google Sheets</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Direct Helpline Box -->
+                        <div class="p-4 rounded-2xl bg-gradient-to-r from-slate-900 to-slate-800 text-white flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-slate-300">Direct HR Helpline (Call / WhatsApp)</p>
+                                <p class="text-lg font-bold tracking-wide text-amber-400">8207800157</p>
+                            </div>
+                            <button onclick="copyPhoneNumber()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors flex items-center gap-1.5">
+                                <i class="fa-regular fa-copy"></i> Copy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Warehouse & Logistics Job Updates Portal -->
+    <section id="jobs" class="py-16 bg-white border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">Bengaluru Urgent Hiring</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">Warehouse & Logistics Jobs</h2>
+                    <p class="text-slate-600 mt-2 text-sm sm:text-base">Direct interview aur spot joining. Koi registration fee nahi hai!</p>
+                </div>
+                
+                <!-- Filter Pills -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterJobs('all')" class="job-filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white transition-all" data-filter="all">All Jobs</button>
+                    <button onclick="filterJobs('blinkit')" class="job-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all" data-filter="blinkit">Blinkit</button>
+                    <button onclick="filterJobs('flipkart')" class="job-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all" data-filter="flipkart">Flipkart Grocery</button>
+                </div>
+            </div>
+
+            <!-- Job Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="jobs-container">
+                
+                <!-- Job Card 1: Blinkit -->
+                <div class="job-card rounded-3xl border border-slate-200 bg-slate-50/50 p-6 hover:shadow-xl hover:border-brand-300 transition-all flex flex-col justify-between" data-company="blinkit">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-3 py-1 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-xs tracking-wide uppercase">Blinkit Warehouse</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-700 text-xs font-semibold">Urgent Hiring</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-1">Picker & Packer Associate</h3>
+                        <p class="text-sm text-slate-500 flex items-center gap-1.5 mb-4">
+                            <i class="fa-solid fa-location-dot text-rose-500"></i> Chandapura, Electronic City & Attibele, Bengaluru
+                        </p>
+
+                        <div class="space-y-2.5 bg-white p-4 rounded-2xl border border-slate-100 mb-5 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Monthly Salary:</span>
+                                <span class="font-bold text-emerald-600">₹19,500 - ₹23,000 In-Hand</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Role / Work:</span>
+                                <span class="font-semibold text-slate-800">Picking, Billing & Scanning</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Benefits:</span>
+                                <span class="font-semibold text-slate-800">PF + ESIC + Attendance Bonus</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Qualification:</span>
+                                <span class="font-semibold text-slate-800">10th / 12th / Freshers</span>
+                            </div>
+							<div class="flex justify-between">
+                                <span class="text-slate-500">Shift:</span>
+                                <span class="font-semibold text-slate-800">Day & Night (9 Hours)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5 pt-2">
+                        <a href="tel:8207800157" class="py-2.5 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold text-center transition-colors flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-phone"></i> Call Now
+                        </a>
+                        <a href="https://wa.me/918207800157?text=Namaste%20Shakti%20ji,%20mujhe%20Bengaluru%20Blinkit%20Warehouse%20job%20ke%20liye%20apply%20karna%20hai." target="_blank" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold text-center transition-colors flex items-center justify-center gap-1.5">
+                            <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Job Card 2: Flipkart Grocery -->
+                <div class="job-card rounded-3xl border border-slate-200 bg-slate-50/50 p-6 hover:shadow-xl hover:border-brand-300 transition-all flex flex-col justify-between" data-company="flipkart">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-3 py-1 rounded-xl bg-blue-600 text-white font-extrabold text-xs tracking-wide uppercase">Flipkart Grocery Hub</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-700 text-xs font-semibold">Free Transport</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-1">Warehouse Associate (Scanning/Sorting)</h3>
+                        <p class="text-sm text-slate-500 flex items-center gap-1.5 mb-4">
+                            <i class="fa-solid fa-location-dot text-rose-500"></i> Mayasandra, Anekal Road & Attibele, Bengaluru
+                        </p>
+
+                        <div class="space-y-2.5 bg-white p-4 rounded-2xl border border-slate-100 mb-5 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Monthly Salary:</span>
+                                <span class="font-bold text-emerald-600">₹20,000 - ₹24,000 + OT</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Role / Work:</span>
+                                <span class="font-semibold text-slate-800">Scanning, Putaway, Picking</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Facilities:</span>
+                                <span class="font-semibold text-slate-800">Free Bus + 1 Time Meal + PF</span>
+								 </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Qualification:</span>
+                                <span class="font-semibold text-slate-800">10th / 12th / Freshers</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Shift:</span>
+                                <span class="font-semibold text-slate-800">Day & Night (9 Hours)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5 pt-2">
+                        <a href="tel:8207800157" class="py-2.5 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold text-center transition-colors flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-phone"></i> Call Now
+                        </a>
+                        <a href="https://wa.me/918207800157?text=Namaste%20Shakti%20ji,%20mujhe%20Flipkart%20Grocery%20Bengaluru%20job%20ki%20jankari%20chahiye." target="_blank" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold text-center transition-colors flex items-center justify-center gap-1.5">
+                            <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Job Card 3: Multi-Brand Logistics -->
+                <div class="job-card rounded-3xl border border-slate-200 bg-slate-50/50 p-6 hover:shadow-xl hover:border-brand-300 transition-all flex flex-col justify-between" data-company="blinkit">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-3 py-1 rounded-xl bg-indigo-600 text-white font-extrabold text-xs tracking-wide uppercase">E-Commerce Mother Hub</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-semibold">Spot Offer Letter</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-1">Inventory & Data Entry Operator</h3>
+                        <p class="text-sm text-slate-500 flex items-center gap-1.5 mb-4">
+                            <i class="fa-solid fa-location-dot text-rose-500"></i> Chandapura, Attibele & Bommasandra, Bengaluru
+                        </p>
+
+                        <div class="space-y-2.5 bg-white p-4 rounded-2xl border border-slate-100 mb-5 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Monthly Salary:</span>
+                                <span class="font-bold text-emerald-600">₹22,000 - ₹25,000 CTC</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Role / Work:</span>
+                                <span class="font-semibold text-slate-800">System Entry, Excel & Dispatch</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Requirement:</span>
+                                <span class="font-semibold text-slate-800"> Computer & Excel Knowledge</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Documents:</span>
+                                <span class="font-semibold text-slate-800">Aadhaar, PAN, Bank Passbook</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Qualification:</span>
+                                <span class="font-semibold text-slate-800">10th / 12th / Freshers</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5 pt-2">
+                        <a href="tel:8207800157" class="py-2.5 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold text-center transition-colors flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-phone"></i> Call Now
+                        </a>
+                        <a href="https://wa.me/918207800157?text=Namaste%20Shakti%20ji,%20mujhe%20Inventory%20/%20Data%20Entry%20job%20ke%20liye%20apply%20karna%20hai." target="_blank" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold text-center transition-colors flex items-center justify-center gap-1.5">
+                            <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Important Note Banner -->
+            <div class="mt-8 p-5 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3 text-center sm:text-left">
+                    <div class="w-10 h-10 rounded-xl bg-amber-200 text-amber-800 flex items-center justify-center shrink-0 mx-auto sm:mx-0">
+                        <i class="fa-solid fa-shield-halved text-lg"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-sm sm:text-base">Savdhaan Rahein: Yeh Job 100% Free Hai!</h4>
+                        <p class="text-xs sm:text-sm text-slate-600">Shakti Updates kisi bhi job ke liye koi paisa ya registration charge nahi leta. Direct call karein: <strong>8207800157</strong></p>
+                    </div>
+                </div>
+                <a href="tel:8207800157" class="shrink-0 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors">
+                    Call HR Shakti
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Educational Courses & Free Web Tools Hub -->
+    <section id="courses" class="py-16 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">Seekho Aur Aage Badho</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">Courses & Free Web Tools Hub</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base">Apne career ko upgrade karne ke liye practical coding aur Excel tutorials seekhein, aur free tools ka use karein.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Left 7 Cols: Courses Showcase -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Course 1: HTML Web Development -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition-all">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-2xl shrink-0">
+                                    <i class="fa-brands fa-html5"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs font-bold text-orange-600 uppercase">Beginner Friendly • Hindi/Hinglish</span>
+                                    <h3 class="text-xl font-bold text-slate-900">HTML & Web Development Course</h3>
+                                </div>
+                            </div>
+                            <span class="self-start sm:self-center px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">Free on YouTube</span>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                            Zero se apni khud ki website banana seekhein! Tags, Forms, Tables, aur responsive design ke practical projects bilkul aasan bhasha mein.
+                        </p>
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+                            <div class="flex items-center gap-4 text-xs font-medium text-slate-500">
+                                <span><i class="fa-solid fa-video text-brand-500 mr-1"></i> Step-by-Step Videos</span>
+                                <span><i class="fa-solid fa-code text-brand-500 mr-1"></i> Live Code Examples</span>
+                            </div>
+                            <a href="https://youtube.com/@krshakti_" target="_blank" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-brand-600 text-white text-xs font-semibold transition-colors inline-flex items-center gap-2">
+                                Start Learning <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Course 2: Excel & Google Sheets -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition-all">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl shrink-0">
+                                    <i class="fa-solid fa-file-excel"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs font-bold text-emerald-600 uppercase">Job Oriented • MIS & Warehouse</span>
+                                    <h3 class="text-xl font-bold text-slate-900">Excel & Google Sheets Mastery</h3>
+                                </div>
+                            </div>
+                            <span class="self-start sm:self-center px-3 py-1 rounded-full bg-brand-100 text-brand-700 text-xs font-bold">Most Popular</span>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                            Warehouse aur office jobs mein Data Entry & MIS Executive banne ke liye VLOOKUP, XLOOKUP, Pivot Table, aur Smart Formulas seekhein.
+                        </p>
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+                            <div class="flex items-center gap-4 text-xs font-medium text-slate-500">
+                                <span><i class="fa-solid fa-table text-emerald-600 mr-1"></i> Practice Sheets</span>
+                                <span><i class="fa-solid fa-briefcase text-emerald-600 mr-1"></i> Interview Prep</span>
+                            </div>
+                            <a href="https://youtube.com/@krshakti_" target="_blank" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-emerald-600 text-white text-xs font-semibold transition-colors inline-flex items-center gap-2">
+                                Watch Tutorials <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right 5 Cols: Interactive Free Web Tools Hub -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-7 border-2 border-brand-100 shadow-lg">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center">
+                                <i class="fa-solid fa-calculator"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg text-slate-900 leading-tight">Free Interactive Tools</h3>
+                                <p class="text-xs text-slate-500">Quick utilities by @krshakti_</p>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-brand-50 text-brand-600 text-xs font-bold">Live Tool</span>
+                    </div>
+
+                    <!-- Tool Tabs -->
+                    <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl mb-5">
+                        <button onclick="switchTool('age')" id="tab-age" class="py-2 rounded-lg text-xs font-bold bg-white text-brand-600 shadow-sm transition-all">Age Calculator</button>
+                        <button onclick="switchTool('salary')" id="tab-salary" class="py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all">In-Hand Salary Est.</button>
+                    </div>
+
+                    <!-- Tool 1: Age Calculator (Great for Job Eligibility Verification) -->
+                    <div id="tool-age" class="space-y-4">
+                        <p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <i class="fa-solid fa-circle-info text-brand-500 mr-1"></i> Warehouse jobs ke liye minimum age <strong>18 Years</strong> honi chahiye. Apni exact age check karein:
+                        </p>
+                        <div>
+                            <label for="dob-input" class="block text-xs font-bold text-slate-700 mb-1.5">Date of Birth (Janam Tithi) Chunein:</label>
+                            <input type="date" id="dob-input" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                        </div>
+                        <button onclick="calculateAge()" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-md transition-all">
+                            Calculate Exact Age
+                        </button>
+
+                        <!-- Age Result Box -->
+                        <div id="age-result" class="hidden p-4 rounded-2xl bg-gradient-to-br from-brand-50 to-indigo-50 border border-brand-200 text-center">
+                            <p class="text-xs font-semibold text-slate-500 uppercase">Aapki Exact Age Hai</p>
+                            <p id="age-output" class="text-xl sm:text-2xl font-extrabold text-brand-700 mt-1">-- Years, -- Months, -- Days</p>
+                            <p id="age-eligibility" class="text-xs font-bold mt-2 inline-block px-3 py-1 rounded-full"></p>
+                        </div>
+                    </div>
+
+                    <!-- Tool 2: Quick Overtime & Salary Estimator -->
+                    <div id="tool-salary" class="hidden space-y-4">
+                        <p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <i class="fa-solid fa-indian-rupee-sign text-emerald-600 mr-1"></i> Basic salary aur Overtime (OT) hours daal kar apni estimated monthly kamai dekhein:
+                        </p>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Base Salary (₹)</label>
+                                <input type="number" id="base-salary" value="18500" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Extra OT Hours</label>
+                                <input type="number" id="ot-hours" value="20" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            </div>
+                        </div>
+                        <button onclick="calculateSalary()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-md transition-all">
+                            Estimate Monthly Income
+                        </button>
+
+                        <div id="salary-result" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+                            <p class="text-xs font-semibold text-slate-600">Estimated Total Earning (Base + OT)</p>
+                            <p id="salary-output" class="text-2xl font-extrabold text-emerald-700 mt-1">₹0</p>
+                            <p class="text-[11px] text-slate-500 mt-1">*Overtime calculated @ ₹160/hr approx.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Social Media & Direct Contact Section -->
+    <section id="socials" class="py-16 bg-white border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">Stay Connected</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">Follow @krshakti_ & Contact</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base">Daily Bengaluru job alerts aur coding reels ke liye social media par judein.</p>
+            </div>
+
+            <!-- Social Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-4xl mx-auto mb-12">
+                <!-- Instagram Card -->
+                <a href="https://instagram.com/krshakti_" target="_blank" class="group p-6 rounded-3xl bg-gradient-to-br from-pink-50 via-rose-50 to-amber-50 border border-pink-200/80 hover:shadow-xl transition-all flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 text-white flex items-center justify-center text-3xl shadow-md group-hover:scale-105 transition-transform">
+                            <i class="fa-brands fa-instagram"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-pink-600 uppercase">Instagram Reels & Updates</span>
+                            <h3 class="text-xl font-extrabold text-slate-900">kr_verses</h3>
+                            <p class="text-xs text-slate-600 mt-0.5">Daily Job Alerts & Tech Tips</p>
+                        </div>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-white text-slate-800 flex items-center justify-center shadow-sm group-hover:translate-x-1 transition-transform">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </a>
+
+                <!-- YouTube Card -->
+                <a href="https://youtube.com/@krshakti_" target="_blank" class="group p-6 rounded-3xl bg-gradient-to-br from-red-50 to-slate-50 border border-red-200/80 hover:shadow-xl transition-all flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-red-600 text-white flex items-center justify-center text-3xl shadow-md group-hover:scale-105 transition-transform">
+                            <i class="fa-brands fa-youtube"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-red-600 uppercase">YouTube Tutorials</span>
+                            <h3 class="text-xl font-extrabold text-slate-900">@Shakti_Tutorial</h3>
+                            <p class="text-xs text-slate-600 mt-0.5">HTML, Excel & Job Guides</p>
+                        </div>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-white text-slate-800 flex items-center justify-center shadow-sm group-hover:translate-x-1 transition-transform">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Contact Card -->
+            <div id="contact" class="max-w-4xl mx-auto rounded-3xl bg-slate-900 text-white p-8 sm:p-10 shadow-2xl relative overflow-hidden">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center relative z-10">
+                    <div class="md:col-span-7">
+                        <span class="px-3 py-1 rounded-full bg-brand-500/20 text-brand-300 text-xs font-bold uppercase tracking-wider">Direct Support • Bengaluru</span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold mt-3 mb-2">Job Chahiye Ya Course Puchna Hai?</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                            Subah 9:00 AM se Shaam 7:00 PM tak aap direct call ya WhatsApp par apna naam aur Bengaluru location bhej sakte hain.
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                            <a href="tel:8207800157" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-sm transition-colors flex items-center gap-2">
+                                <i class="fa-solid fa-phone"></i> 8207800157
+                            </a>
+                            <a href="https://wa.me/918207800157?text=Hello%20Shakti%20ji,%20maine%20aapki%20website%20dekhi." target="_blank" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-colors flex items-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp Message
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Quick Callback Request Form -->
+                    <div class="md:col-span-5 bg-white/10 backdrop-blur-sm p-5 rounded-2xl border border-white/10">
+                        <h4 class="font-bold text-base mb-3">Quick Callback Request</h4>
+                        <form id="callback-form" onsubmit="handleCallbackSubmit(event)" class="space-y-3">
+                            <input type="text" id="user-name" required placeholder="Aapka Naam (Full Name)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-brand-400">
+                            <input type="tel" id="user-phone" required placeholder="Mobile Number" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-brand-400">
+                            <select id="user-interest" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-white text-sm focus:outline-none focus:border-brand-400">
+                                <option value="Warehouse Job (Bengaluru)">Warehouse Job (Bengaluru)</option>
+                                <option value="HTML / Excel Course">HTML / Excel Course</option>
+                                <option value="Other Inquiry">Other Inquiry</option>
+                            </select>
+                            <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition-colors">
+                                Send via WhatsApp <i class="fa-solid fa-paper-plane ml-1"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-brand-600 text-white font-bold flex items-center justify-center">S</span>
+                <span class="text-white font-semibold">Shakti Updates</span>
+                <span>• Bengaluru, Karnataka</span>
+            </div>
+            <p>© 2026 @krshakti_. Built with ❤️ for Job Seekers & Learners.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Custom Toast Message Function (Replaces alert())
+        function showToast(message, isSuccess = true) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.textContent = message;
+            toastIcon.className = isSuccess 
+                ? 'fa-solid fa-circle-check text-emerald-400 text-lg' 
+                : 'fa-solid fa-circle-exclamation text-amber-400 text-lg';
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Copy Phone Number using execCommand fallback
+        function copyPhoneNumber() {
+            const tempInput = document.createElement('input');
+            tempInput.value = '8207800157';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Number copied: 8207800157');
+            } catch (err) {
+                showToast('Call Shakti at 8207800157', false);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Job Category Filter
+        function filterJobs(category) {
+            const cards = document.querySelectorAll('.job-card');
+            const buttons = document.querySelectorAll('.job-filter-btn');
+
+            buttons.forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.remove('bg-slate-100', 'text-slate-700');
+                    btn.classList.add('bg-brand-600', 'text-white');
+                } else {
+                    btn.classList.add('bg-slate-100', 'text-slate-700');
+                    btn.classList.remove('bg-brand-600', 'text-white');
+                }
+            });
+
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.company === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Switch Interactive Web Tools Tabs
+        function switchTool(tool) {
+            const ageTab = document.getElementById('tab-age');
+            const salaryTab = document.getElementById('tab-salary');
+            const ageTool = document.getElementById('tool-age');
+            const salaryTool = document.getElementById('tool-salary');
+
+            if (tool === 'age') {
+                ageTab.classList.add('bg-white', 'text-brand-600', 'shadow-sm');
+                ageTab.classList.remove('text-slate-600');
+                salaryTab.classList.remove('bg-white', 'text-brand-600', 'shadow-sm');
+                salaryTab.classList.add('text-slate-600');
+                ageTool.classList.remove('hidden');
+                salaryTool.classList.add('hidden');
+            } else {
+                salaryTab.classList.add('bg-white', 'text-brand-600', 'shadow-sm');
+                salaryTab.classList.remove('text-slate-600');
+                ageTab.classList.remove('bg-white', 'text-brand-600', 'shadow-sm');
+                ageTab.classList.add('text-slate-600');
+                salaryTool.classList.remove('hidden');
+                ageTool.classList.add('hidden');
+            }
+        }
+
+        // Interactive Age Calculator Logic
+        function calculateAge() {
+            const dobVal = document.getElementById('dob-input').value;
+            if (!dobVal) {
+                showToast('Pehle apni Date of Birth select karein!', false);
+                return;
+            }
+
+            const dob = new Date(dobVal);
+            const today = new Date();
+
+            if (dob > today) {
+                showToast('Valid Date of Birth chunein!', false);
+                return;
+            }
+
+            let years = today.getFullYear() - dob.getFullYear();
+            let months = today.getMonth() - dob.getMonth();
+            let days = today.getDate() - dob.getDate();
+
+            if (days < 0) {
+                months--;
+                const prevMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+                days += prevMonth.getDate();
+            }
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            const resultBox = document.getElementById('age-result');
+            const outputText = document.getElementById('age-output');
+            const eligibilityBadge = document.getElementById('age-eligibility');
+
+            outputText.textContent = `${years} Years, ${months} Months, ${days} Days`;
+            
+            if (years >= 18) {
+                eligibilityBadge.textContent = '✅ Eligible for Warehouse Jobs (18+ Years)';
+                eligibilityBadge.className = 'text-xs font-bold mt-2 inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-700';
+            } else {
+                eligibilityBadge.textContent = '⚠️ Minimum 18 Years required for Warehouse Jobs';
+                eligibilityBadge.className = 'text-xs font-bold mt-2 inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800';
+            }
+
+            resultBox.classList.remove('hidden');
+        }
+
+        // Interactive Salary & Overtime Estimator Logic
+        function calculateSalary() {
+            const base = parseFloat(document.getElementById('base-salary').value) || 0;
+            const otHours = parseFloat(document.getElementById('ot-hours').value) || 0;
+            const otRate = 110; // Approx hourly OT rate in Bengaluru warehouses
+            const total = base + (otHours * otRate);
+
+            document.getElementById('salary-output').textContent = `₹${total.toLocaleString('en-IN')}`;
+            document.getElementById('salary-result').classList.remove('hidden');
+        }
+
+        // Callback Form Redirect to WhatsApp
+        function handleCallbackSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('user-name').value.trim();
+            const phone = document.getElementById('user-phone').value.trim();
+            const interest = document.getElementById('user-interest').value;
+
+            const message = `Namaste Shakti ji!%0AMera Naam: *${name}*%0AMobile: *${phone}*%0AInterest: *${interest}*`;
+            showToast('WhatsApp par redirect kar rahe hain...');
+            setTimeout(() => {
+                window.open(`https://wa.me/918207800157?text=${message}`, '_blank');
+            }, 600);
+        }
+    </script>
+</body>
+</html>
